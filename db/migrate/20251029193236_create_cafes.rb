@@ -1,6 +1,6 @@
-class CreateCaves < ActiveRecord::Migration[8.0]
+class CreateCafes < ActiveRecord::Migration[8.0]
   def change
-    create_table :caves do |t|
+  create_table :cafes do |t|
       t.string :name
       t.string :address
       t.string :postal

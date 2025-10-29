@@ -14,3 +14,8 @@
 # ActiveSupport::Inflector.inflections(:en) do |inflect|
 #   inflect.acronym "RESTful"
 # end
+
+# Fix pluralization for 'cafe' -> 'cafes' (avoid accidental 'cafe' => 'caves')
+ActiveSupport::Inflector.inflections(:en) do |inflect|
+	inflect.irregular 'cafe', 'cafes'
+end

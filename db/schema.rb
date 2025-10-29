@@ -10,9 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_29_193332) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_29_204631) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "cafes", force: :cascade do |t|
+    t.string "name"
+    t.string "address"
+    t.string "postal"
+    t.string "website"
+    t.bigint "neighborhood_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["neighborhood_id"], name: "index_cafes_on_neighborhood_id"
+  end
 
   create_table "categorizations", force: :cascade do |t|
     t.bigint "cafe_id", null: false
@@ -21,17 +32,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_29_193332) do
     t.datetime "updated_at", null: false
     t.index ["cafe_id"], name: "index_categorizations_on_cafe_id"
     t.index ["tag_id"], name: "index_categorizations_on_tag_id"
-  end
-
-  create_table "caves", force: :cascade do |t|
-    t.string "name"
-    t.string "address"
-    t.string "postal"
-    t.string "website"
-    t.bigint "neighborhood_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["neighborhood_id"], name: "index_caves_on_neighborhood_id"
   end
 
   create_table "neighborhoods", force: :cascade do |t|
@@ -58,8 +58,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_29_193332) do
     t.index ["name"], name: "index_tags_on_name"
   end
 
-  add_foreign_key "categorizations", "caves"
+  add_foreign_key "cafes", "neighborhoods"
+  add_foreign_key "categorizations", "cafes"
   add_foreign_key "categorizations", "tags"
-  add_foreign_key "caves", "neighborhoods"
-  add_foreign_key "reviews", "caves"
+  add_foreign_key "reviews", "cafes"
 end
