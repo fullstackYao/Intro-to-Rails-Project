@@ -12,3 +12,17 @@ neighborhoods = 10.times.map do
     city: "Winnipeg"
   )
 end
+
+csv_path = Rails.root.join("data", "cafes.csv")
+if File.exist?(csv_path)
+  CSV.foreach(csv_path, headers: true) do |row|
+    cafe = Cafe.create!(
+      name: row["name"],
+      address: row["address"],
+      postal: row["postal"],
+      website: row["website"],
+      neighborhood: neighborhoods.sample
+    )
+    cafe.tags << tags.sample(rand(1..3))
+  end
+end
