@@ -31,7 +31,7 @@ end
   cafe = Cafe.create!(
     name: "#{Faker::Coffee.blend_name} Cafe",
     address: Faker::Address.street_address,
-    postal: "#{('A'..'Z').to_a.sample}#{rand(9)}#{('A'..'Z').to_a.sample} #{rand(9)}#{('A'..'Z').to_a.sample}#{rand(9)}",
+    postal: "#{%w[A B C E G H J K L M N P R S T V X Y].sample}#{rand(10)}#{%w[A B C E G H J K L M N P R S T V W X Y Z].sample} #{rand(10)}#{%w[A B C E G H J K L M N P R S T V W X Y Z].sample}#{rand(10)}",
     website: "https://example.com/#{Faker::Internet.slug}",
     neighborhood: neighborhoods.sample
   )
