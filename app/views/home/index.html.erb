@@ -1,2 +1,14 @@
-<h1>Home#index</h1>
-<p>Find me in app/views/home/index.html.erb</p>
+<h1 class="mb-3">Cafés Explorer</h1>
+<p class="text-muted">Browse community cafés, neighborhoods, and tags.</p>
+
+<div class="d-flex gap-2 mb-4">
+  <%= link_to "Browse Cafes", cafes_path, class: "btn btn-primary" %>
+  <%= link_to "Neighborhoods", neighborhoods_path, class: "btn btn-outline-primary" %>
+  <%= link_to "About (Data & ERD)", about_path, class: "btn btn-outline-secondary" %>
+</div>
+
+<ul>
+  <li>Total cafes: <%= Cafe.count %></li>
+  <li>Total neighborhoods: <%= Neighborhood.count %></li>
+  <li>Total reviews: <%= Review.count %></li>
+</ul>
