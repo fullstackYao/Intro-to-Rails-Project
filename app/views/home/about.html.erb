@@ -1,2 +1,15 @@
-<h1>Home#about</h1>
-<p>Find me in app/views/home/about.html.erb</p>
+<h1>About</h1>
+<p>Data Sources:</p>
+<ul>
+  <li>CSV file: data/cafes.csv</li>
+  <li>Faker: neighborhoods, cafes (extra), reviews, tags</li>
+</ul>
+
+<h2>ERD</h2>
+<p>Neighborhood 1--N Cafe; Cafe 1--N Review; Cafe N--N Tag (via Categorization)</p>
+
+<% if Cafe.count > 200 %>
+  <p><strong>We currently store over 200 rows</strong> across all tables.</p>
+<% else %>
+  <p>Seeding in progress…</p>
+<% end %>
