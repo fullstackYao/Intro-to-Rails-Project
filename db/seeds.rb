@@ -26,3 +26,27 @@ if File.exist?(csv_path)
     cafe.tags << tags.sample(rand(1..3))
   end
 end
+
+100.times do
+  cafe = Cafe.create!(
+    name: "#{Faker::Coffee.blend_name} Cafe",
+    address: Faker::Address.street_address,
+    postal: "#{('A'..'Z').to_a.sample}#{rand(9)}#{('A'..'Z').to_a.sample} #{rand(9)}#{('A'..'Z').to_a.sample}#{rand(9)}",
+    website: "https://example.com/#{Faker::Internet.slug}",
+    neighborhood: neighborhoods.sample
+  )
+  cafe.tags << tags.sample(rand(1..4))
+end
+
+Cafe.find_each do |cafe|
+  rand(1..5).times do
+    Review.create!(
+      cafe: cafe,
+      author: Faker::Name.first_name,
+      rating: rand(1..5),
+      body: Faker::Coffee.notes
+    )
+  end
+end
+
+puts "Seeded: #{Neighborhood.count} neighborhoods, #{Cafe.count} cafes, #{Review.count} reviews, #{Tag.count} tags"
