@@ -1,2 +1,9 @@
-<h1>Neighborhoods#show</h1>
-<p>Find me in app/views/neighborhoods/show.html.erb</p>
+<h1><%= @neighborhood.name %></h1>
+<p><%= @neighborhood.city %></p>
+<h3>Cafes</h3>
+<ul>
+  <% @cafes.each do |c| %>
+    <li><%= link_to c.name, c %></li>
+  <% end %>
+</ul>
+<%= paginate @cafes %>

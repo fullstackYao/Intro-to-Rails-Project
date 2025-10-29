@@ -1,2 +1,7 @@
-<h1>Neighborhoods#index</h1>
-<p>Find me in app/views/neighborhoods/index.html.erb</p>
+<h1>Neighborhoods</h1>
+<ul>
+  <% @neighborhoods.each do |n| %>
+    <li><%= link_to n.name, n %></li>
+  <% end %>
+</ul>
+<%= paginate @neighborhoods %>
