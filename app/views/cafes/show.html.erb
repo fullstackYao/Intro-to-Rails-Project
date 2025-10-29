@@ -1,2 +1,11 @@
-<h1>Cafes#show</h1>
-<p>Find me in app/views/cafes/show.html.erb</p>
+<h1><%= @cafe.name %></h1>
+<p><%= @cafe.address %> — <%= link_to @cafe.neighborhood.name, @cafe.neighborhood %></p>
+<p>Website: <%= link_to @cafe.website, @cafe.website, target: "_blank", rel: "noopener" %></p>
+<p>Tags: <%= @cafe.tags.map { |t| link_to t.name, t }.join(", ").html_safe %></p>
+
+<h3>Reviews</h3>
+<ul>
+  <% @cafe.reviews.each do |r| %>
+    <li><strong><%= r.author %></strong> — <%= r.rating %>/5<br><%= r.body %></li>
+  <% end %>
+</ul>
